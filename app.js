@@ -350,6 +350,29 @@ app.get("/api/diaries", async (req, res) => {
     res.json(diaries);
   } catch (error) {
     console.error("일기 조회 실패:", error.name);
+    // 데이터베이스 연결 문제 진단
+const errorText = String(error.message || "");
+
+console.log(
+  "DB 환경 변수:",
+  process.env.MONGODB_URI ? "설정됨" : "없음"
+);
+
+let errorType = "기타 오류";
+
+if (/buffering timed out/i.test(errorText)) {
+  errorType = "데이터베이스 연결 대기 시간 초과";
+} else if (/uri.*must be a string/i.test(errorText)) {
+  errorType = "데이터베이스 주소가 전달되지 않음";
+} else if (/authentication failed|bad auth/i.test(errorText)) {
+  errorType = "데이터베이스 인증 실패";
+} else if (/timed out|server selection/i.test(errorText)) {
+  errorType = "데이터베이스 연결 시간 초과";
+} else if (error.name === "MongoParseError") {
+  errorType = "데이터베이스 주소 형식 오류";
+}
+
+console.log("DB 오류 유형:", errorType);
     res.status(500).json({ message: "일기를 불러오지 못했습니다." });
   }
 });
