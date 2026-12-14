@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Diray | 나의 작은 일기장</title>
+
+  <!-- 둥글고 귀여운 한글 폰트 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Jua&family=Nunito:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+</head>
+
+<body>
+  <div class="app-layout">
+
+    <!-- 왼쪽 메뉴 -->
+    <aside class="sidebar">
+
+      <!-- 로고 -->
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <rect
+              x="8"
+              y="16"
+              width="47"
+              height="32"
+              rx="13"
+              fill="#A96F48"
+            />
+            <path
+              d="M20 16C14 16 9 23 9 32C9 41 14 48 20 48"
+              stroke="#6C432D"
+              stroke-width="3"
+            />
+            <ellipse
+              cx="46"
+              cy="32"
+              rx="10"
+              ry="15"
+              fill="#E6BD8E"
+              stroke="#6C432D"
+              stroke-width="3"
+            />
+            <ellipse
+              cx="46"
+              cy="32"
+              rx="5"
+              ry="9"
+              stroke="#A96F48"
+              stroke-width="2"
+            />
+            <path
+              d="M21 24H34M20 32H35M21 40H34"
+              stroke="#D49A6B"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+
+        <div>
+          <h1>Diray</h1>
+          <p>나의 작은 기록 공간</p>
+        </div>
+      </div>
+
+     <!-- 프로필 -->
+<div class="profile-card">
+  <div class="profile-avatar" aria-hidden="true">☺</div>
+
+  <div>
+    <strong id="profile-name">나의 페이지</strong>
+    <p id="profile-intro">오늘도 반가워요!</p>
+  </div>
+</div>
+
+<!-- 프로필 수정창 -->
+<form id="profile-form" class="profile-form" hidden>
+  <label for="profile-name-input">이름</label>
+  <input
+    id="profile-name-input"
+    type="text"
+    maxlength="20"
+    required
+  >
+
+  <label for="profile-intro-input">한 줄 소개</label>
+  <input
+    id="profile-intro-input"
+    type="text"
+    maxlength="50"
+  >
+
+  <div class="profile-actions">
+    <button class="button button-primary" type="submit">
+      저장
+    </button>
+
+    <button
+      id="profile-cancel"
+      class="button button-light"
+      type="button"
+    >
+      취소
+    </button>
+  </div>
+</form>
+      <!-- 메뉴 -->
+      <div class="sidebar-section">
+        <p class="sidebar-title">MY PAGE</p>
+
+        <button
+  id="all-diaries-button"
+  class="menu-button active"
+  type="button"
+>
+  <span>📖</span> 전체 일기
+</button>
+
+<button
+  id="profile-toggle"
+  class="menu-button"
+  type="button"
+>
+  <span>👤</span> 프로필 설정
+</button>
+      </div>
+
+      <!-- 폴더 -->
+<div class="sidebar-section">
+  <div class="section-heading">
+    <p class="sidebar-title">MY FOLDERS</p>
+  </div>
+
+  <div id="folder-list" class="folder-list"></div>
+
+  <form id="folder-form" class="folder-form">
+    <input
+      id="folder-name"
+      type="text"
+      maxlength="20"
+      placeholder="새 폴더 이름"
+      aria-label="새 폴더 이름"
+      required
+    >
+
+    <button type="submit" aria-label="폴더 추가">
+      +
+    </button>
+  </form>
+</div>
+
+      
+    </aside>
+
+    <!-- 가운데 콘텐츠 -->
+    <main class="main-content">
+
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">MY LITTLE DIARY</p>
+          <h2>오늘의 이야기를 들려주세요</h2>
+          <p>평범한 하루도 기록하면 특별한 추억이 돼요.</p>
+        </div>
+
+        <div class="header-decoration" aria-hidden="true">✿</div>
+      </header>
+
+      <!-- 일기 작성 -->
+      <section class="card write-card">
+        <div class="card-title">
+          <div>
+            <p class="eyebrow">WRITE A DIARY</p>
+            <h3 id="form-heading">오늘의 일기 쓰기</h3>
+          </div>
+
+          <span class="card-icon" aria-hidden="true">✎</span>
+        </div>
+
+        <form id="diary-form">
+          <label for="title">제목</label>
+          <input
+            id="title"
+            type="text"
+            placeholder="오늘 하루를 한 줄로 표현해 보세요"
+            required
+          >
+<label for="folder-select">저장할 폴더</label>
+<select id="folder-select">
+  <option value="미분류">미분류</option>
+</select>
+          <label for="content">내용</label>
+          <textarea
+            id="content"
+            rows="7"
+            placeholder="오늘 어떤 일이 있었나요? 편하게 적어주세요."
+            required
+          ></textarea>
+
+          <!-- 파일 업로드는 다음 단계에서 연결 -->
+          <!-- 파일 첨부 -->
+<div class="file-upload">
+  <label for="file-input">📎 파일 첨부</label>
+
+  <input
+    id="file-input"
+    type="file"
+  >
+
+  <small>
+    일기마다 파일 1개를 첨부할 수 있어요. 최대 1MB
+  </small>
+
+  <!-- 일기 수정 시 기존 파일 표시 -->
+  <div id="current-file-area" class="current-file" hidden>
+    <p id="current-file-name"></p>
+
+    <label class="remove-file-label">
+      <input id="remove-file" type="checkbox">
+      기존 첨부파일 삭제
+    </label>
+
+    <small>
+      새 파일을 선택하면 기존 파일이 새 파일로 바뀝니다.
+    </small>
+  </div>
+</div>
+
+          <div class="form-actions">
+            <button
+              id="cancel-button"
+              class="button button-light"
+              type="button"
+              hidden
+            >
+              수정 취소
+            </button>
+
+            <button
+              id="save-button"
+              class="button button-primary"
+              type="submit"
+            >
+              일기 저장하기
+            </button>
+          </div>
+        </form>
+
+        <p id="message" class="message" role="status"></p>
+      </section>
+
+      <!-- 일기 목록 -->
+      <section class="diary-section">
+        <div class="list-heading">
+          <div>
+            <p class="eyebrow">MY MEMORIES</p>
+            <h3>차곡차곡 쌓인 이야기</h3>
+          </div>
+
+          <span class="list-decoration" aria-hidden="true">✧</span>
+        </div>
+
+        <div id="diary-list" class="diary-list"></div>
+      </section>
+    </main>
+
+    <!-- 오른쪽 달력 -->
+    <aside class="right-sidebar">
+      
+
+      <div class="quote-card">
+        <span aria-hidden="true">❝</span>
+        <p>오늘의 작은 순간이<br>내일의 소중한 추억이 돼요.</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- 앱 안에서 표시되는 삭제 확인창 -->
+  <dialog id="delete-dialog" class="delete-dialog">
+    <div class="dialog-content">
+      <div class="dialog-icon" aria-hidden="true">🗑</div>
+
+      <h3>정말 삭제 하시겠습니까?</h3>
+
+      <div class="dialog-actions">
+        <button
+          id="delete-cancel"
+          class="button button-light"
+          type="button"
+        >
+          취소
+        </button>
+
+        <button
+          id="delete-confirm"
+          class="button button-danger"
+          type="button"
+        >
+          삭제
+        </button>
+      </div>
+    </div>
+  </dialog>
+  <!-- 폴더 이름 수정 및 삭제 확인창 -->
+<dialog id="folder-manage-dialog" class="folder-manage-dialog">
+  <form id="folder-manage-form">
+    <h3 id="folder-dialog-title"></h3>
+
+    <p id="folder-dialog-message"></p>
+
+    <label id="folder-new-name-label">
+      새 폴더 이름
+      <input
+        type="text"
+        id="folder-new-name"
+        maxlength="20"
+        autocomplete="off"
+      >
+    </label>
+
+    <div class="folder-dialog-actions">
+      <button type="button" id="folder-manage-cancel">
+        취소
+      </button>
+
+      <button type="submit" id="folder-manage-confirm">
+        확인
+      </button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

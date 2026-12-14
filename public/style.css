@@ -1,0 +1,885 @@
+:root {
+  --background: #f7f1e8;
+  --surface: #fffdf9;
+  --surface-soft: #fbf5ec;
+  --sidebar: #f3e7d7;
+  --border: #eadbc9;
+  --text: #543d31;
+  --text-light: #a18a78;
+  --brown: #a96f48;
+  --brown-dark: #805136;
+  --brown-light: #ead2b8;
+  --danger: #b86557;
+  --shadow: 0 10px 30px rgba(100, 70, 45, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: "Jua", "Nunito", sans-serif;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+.app-layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr) 280px;
+}
+
+/* 왼쪽 메뉴 */
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 20px;
+  background: var(--sidebar);
+  border-right: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 38px;
+}
+
+.brand-logo {
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+}
+
+.brand-logo svg {
+  width: 100%;
+  height: 100%;
+}
+
+.brand h1 {
+  margin: 0;
+  color: var(--brown-dark);
+  font-family: "Nunito", sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.brand p {
+  margin: 3px 0 0;
+  color: var(--text-light);
+  font-size: 12px;
+}
+
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  background: rgba(255, 253, 249, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 17px;
+}
+
+.profile-avatar {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: #dfbd9b;
+  color: white;
+  font-family: sans-serif;
+  font-size: 26px;
+}
+
+.profile-card strong {
+  font-size: 15px;
+}
+
+.profile-card p {
+  margin: 5px 0 0;
+  color: var(--text-light);
+  font-size: 12px;
+}
+
+.sidebar-section {
+  margin-top: 35px;
+}
+
+.sidebar-title,
+.eyebrow {
+  margin: 0;
+  color: #bb9272;
+  font-family: "Nunito", sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+
+.menu-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 12px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  font-size: 15px;
+}
+
+.menu-button.active {
+  background: #e6d0b8;
+  color: var(--brown-dark);
+}
+
+.menu-button:disabled {
+  opacity: 0.65;
+}
+
+.menu-button small {
+  margin-left: auto;
+  color: var(--text-light);
+  font-size: 10px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.coming-soon {
+  color: var(--text-light);
+  font-size: 10px;
+}
+
+.folder-placeholder {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  color: var(--text-light);
+  font-size: 13px;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  color: #b49a84;
+  font-size: 12px;
+}
+
+/* 가운데 화면 */
+
+.main-content {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 45px 38px 70px;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.page-header h2 {
+  margin: 9px 0;
+  font-size: 28px;
+}
+
+.page-header p:last-child {
+  margin: 0;
+  color: var(--text-light);
+  font-size: 14px;
+}
+
+.header-decoration {
+  color: #d8b596;
+  font-size: 48px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+
+.write-card {
+  padding: 27px;
+}
+
+.card-title,
+.list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-title h3,
+.list-heading h3,
+.calendar-card h3 {
+  margin: 8px 0 0;
+  font-size: 20px;
+}
+
+.card-icon,
+.list-decoration {
+  color: #d0a783;
+  font-size: 30px;
+}
+
+form {
+  margin-top: 22px;
+}
+
+label {
+  display: block;
+  margin: 17px 0 8px;
+  font-size: 14px;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 14px 15px;
+  border: 1px solid #eee1d4;
+  border-radius: 12px;
+  outline: none;
+  background: #fffaf4;
+  color: var(--text);
+  font-size: 15px;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #c89a73;
+  box-shadow: 0 0 0 3px rgba(200, 154, 115, 0.15);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #c7b5a6;
+}
+
+textarea {
+  min-height: 170px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.upload-placeholder {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 15px;
+  padding: 13px;
+  border: 1px dashed #e5d3c1;
+  border-radius: 12px;
+  color: #ae9580;
+  font-size: 13px;
+}
+
+.upload-placeholder small {
+  font-size: 11px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.button {
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 12px;
+  font-size: 14px;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.button:disabled {
+  opacity: 0.6;
+}
+
+.button-primary {
+  background: var(--brown);
+  color: white;
+}
+
+.button-primary:hover:not(:disabled) {
+  background: var(--brown-dark);
+}
+
+.button-light {
+  background: #f4e9dc;
+  color: var(--brown-dark);
+}
+
+.button-danger {
+  background: var(--danger);
+  color: white;
+}
+
+.message {
+  min-height: 18px;
+  margin: 13px 0 0;
+  color: var(--brown);
+  font-size: 13px;
+}
+
+/* 일기 목록 */
+
+.diary-section {
+  margin-top: 38px;
+}
+
+.list-heading {
+  margin-bottom: 18px;
+}
+
+.diary-list {
+  display: grid;
+  gap: 14px;
+}
+
+.diary-item {
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.diary-item h4 {
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: 18px;
+}
+
+.diary-date {
+  margin: 0;
+  color: #bea28b;
+  font-size: 12px;
+}
+
+.diary-content {
+  margin: 17px 0;
+  color: #796456;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.diary-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.diary-action {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: #f7eee4;
+  color: var(--brown-dark);
+  font-size: 12px;
+}
+
+.diary-action.delete {
+  background: #f9eae6;
+  color: #b66c5c;
+}
+
+.empty-message {
+  padding: 35px;
+  border: 1px dashed #e2ceba;
+  border-radius: 18px;
+  color: var(--text-light);
+  text-align: center;
+  line-height: 1.8;
+}
+
+/* 오른쪽 */
+
+.right-sidebar {
+  padding: 45px 22px 30px 0;
+}
+
+.calendar-card {
+  padding: 22px;
+}
+
+.calendar-placeholder {
+  padding: 30px 5px 15px;
+  text-align: center;
+}
+
+.calendar-placeholder span {
+  font-size: 35px;
+}
+
+.calendar-placeholder p {
+  margin: 12px 0 5px;
+  font-size: 14px;
+}
+
+.calendar-placeholder small {
+  color: var(--text-light);
+  font-size: 11px;
+}
+
+.quote-card {
+  margin-top: 18px;
+  padding: 22px;
+  border-radius: 20px;
+  background: #ead9c5;
+  color: #94755d;
+}
+
+.quote-card span {
+  font-size: 27px;
+}
+
+.quote-card p {
+  margin: 5px 0 0;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* 삭제 확인창 */
+
+.delete-dialog {
+  width: min(340px, calc(100% - 40px));
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 20px 70px rgba(60, 40, 25, 0.2);
+}
+
+.delete-dialog::backdrop {
+  background: rgba(55, 38, 28, 0.45);
+}
+
+.dialog-content {
+  padding: 30px 25px;
+  text-align: center;
+}
+
+.dialog-icon {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 18px;
+  border-radius: 18px;
+  background: #f9eae6;
+  font-size: 23px;
+}
+
+.dialog-content h3 {
+  margin: 0 0 24px;
+  font-size: 19px;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.dialog-actions .button {
+  min-width: 100px;
+}
+
+/* 화면이 작을 때 */
+
+@media (max-width: 1100px) {
+  .app-layout {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+
+  .right-sidebar {
+    grid-column: 2;
+    padding: 0 38px 40px;
+  }
+}
+
+@media (max-width: 700px) {
+  .app-layout {
+    display: block;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+    padding: 18px;
+  }
+
+  .brand {
+    margin-bottom: 15px;
+  }
+
+  .sidebar-section {
+    margin-top: 20px;
+  }
+
+  .sidebar-footer {
+    display: none;
+  }
+
+  .main-content {
+    padding: 30px 18px;
+  }
+
+  .page-header h2 {
+    font-size: 23px;
+  }
+
+  .write-card {
+    padding: 20px;
+  }
+
+  .right-sidebar {
+    padding: 0 18px 30px;
+  }
+}
+
+/* hidden 속성이 적용된 요소는 보이지 않도록 설정 */
+[hidden] {
+  display: none !important;
+}
+
+select {
+  width: 100%;
+  padding: 14px 15px;
+  border: 1px solid #eee1d4;
+  border-radius: 12px;
+  outline: none;
+  background: #fffaf4;
+  color: var(--text);
+  font: inherit;
+}
+
+select:focus {
+  border-color: #c89a73;
+  box-shadow: 0 0 0 3px rgba(200, 154, 115, 0.15);
+}
+
+/* 프로필 수정 */
+.profile-form {
+  margin-top: 12px;
+  padding: 13px;
+  border-radius: 15px;
+  background: rgba(255, 253, 249, 0.8);
+}
+
+.profile-form label {
+  margin: 8px 0 5px;
+  font-size: 12px;
+}
+
+.profile-form input {
+  padding: 9px;
+  font-size: 13px;
+}
+
+.profile-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.profile-actions .button {
+  padding: 8px 10px;
+  font-size: 12px;
+}
+
+/* 폴더 목록 */
+.folder-list {
+  display: grid;
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.folder-button {
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.folder-button.active {
+  background: #e6d0b8;
+  color: var(--brown-dark);
+}
+
+.folder-form {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.folder-form input {
+  min-width: 0;
+  padding: 9px;
+  font-size: 12px;
+}
+
+.folder-form button {
+  width: 38px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 10px;
+  background: var(--brown);
+  color: white;
+  font-size: 20px;
+}
+
+.diary-folder {
+  display: inline-block;
+  margin: 10px 0 0;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: #f4e9dc;
+  color: var(--brown-dark);
+  font-size: 12px;
+}
+
+/* 파일 첨부 */
+
+.file-upload {
+  margin-top: 18px;
+  padding: 15px;
+  border: 1px dashed #dfc8b1;
+  border-radius: 14px;
+  background: #fffaf4;
+}
+
+.file-upload > label {
+  margin: 0 0 10px;
+  color: var(--brown-dark);
+}
+
+.file-upload input[type="file"] {
+  padding: 8px;
+  background: white;
+  font-size: 13px;
+}
+
+.file-upload small {
+  display: block;
+  margin-top: 8px;
+  color: var(--text-light);
+  font-size: 11px;
+}
+
+.current-file {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid #eadbc9;
+}
+
+.current-file p {
+  margin: 0 0 8px;
+  color: var(--brown-dark);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.remove-file-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-size: 12px;
+}
+
+.remove-file-label input {
+  width: auto;
+  margin: 0;
+}
+
+.file-link {
+  display: inline-block;
+  margin: 0 0 16px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  background: #f4e9dc;
+  color: var(--brown-dark);
+  font-size: 12px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.file-link:hover {
+  background: #ead6c0;
+}
+
+/* 일기에 첨부된 사진 */
+.diary-image {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 420px;
+  margin: 14px 0;
+  border-radius: 14px;
+  object-fit: contain;
+  background-color: #f7eee4;
+}
+
+/* 달력을 지운 뒤 넓은 화면의 빈 공간 정리 */
+@media (min-width: 1101px) {
+  .app-layout {
+    grid-template-columns: 250px minmax(0, 1fr);
+  }
+
+  .right-sidebar {
+    grid-column: 2;
+    padding: 0 38px 40px;
+  }
+}
+
+/* 폴더 한 줄 */
+.folder-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.folder-row .folder-button {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+
+/* 폴더 수정·삭제 버튼 */
+.folder-controls {
+  display: flex;
+  flex-shrink: 0;
+  gap: 3px;
+}
+
+.folder-control-button {
+  padding: 5px 6px;
+  border: 0;
+  border-radius: 8px;
+  background-color: #f3e6d9;
+  color: #795942;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.folder-control-button:hover {
+  background-color: #e8d3c0;
+}
+
+.folder-control-button.folder-delete {
+  color: #a35f50;
+}
+
+/* 폴더 관리 창 */
+.folder-manage-dialog {
+  width: min(90vw, 380px);
+  padding: 25px;
+  border: 0;
+  border-radius: 18px;
+  background-color: #fffaf5;
+  color: #5a4031;
+  box-shadow: 0 12px 40px rgba(74, 49, 32, 0.2);
+}
+
+.folder-manage-dialog::backdrop {
+  background-color: rgba(50, 35, 25, 0.4);
+}
+
+.folder-manage-dialog h3 {
+  margin: 0 0 12px;
+}
+
+.folder-manage-dialog p {
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.folder-manage-dialog label:not([hidden]) {
+  display: block;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.folder-manage-dialog input {
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px;
+  border: 1px solid #e1cfc0;
+  border-radius: 10px;
+  font: inherit;
+}
+
+.folder-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.folder-dialog-actions button {
+  padding: 9px 15px;
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  cursor: pointer;
+}
+
+#folder-manage-cancel {
+  background-color: #eee2d7;
+  color: #634b3b;
+}
+
+#folder-manage-confirm {
+  background-color: #a97656;
+  color: white;
+}
+
+.folder-dialog-actions button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
